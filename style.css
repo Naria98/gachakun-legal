@@ -25,6 +25,12 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* 일본어 페이지(ja/): 일본어 글꼴 우선 · keep-all 은 일본어에서 줄을 못 나누므로 끔 */
+html:lang(ja) body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  word-break: normal;
+  line-break: strict;
+}
 main { max-width: 720px; margin: 0 auto; padding: 24px var(--side) 48px; }
 
 /* 위쪽 줄: 앱 아이콘 + 이름 */
@@ -40,6 +46,8 @@ nav a {
   font-size: 13px; font-weight: 600; text-decoration: none;
 }
 nav a[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
+/* 언어 바꾸기(한국어 ↔ 日本語): 같은 알약, 줄 오른쪽 끝 · 테두리만 */
+nav a.lang { margin-left: auto; background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 
 h1 { font-size: 22px; line-height: 1.35; font-weight: 800; margin: 0 0 4px; }   /* FontTitle 22pt */
 .meta { color: var(--ink-soft); font-size: 13px; margin: 0 0 8px; }
